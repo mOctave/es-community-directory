@@ -1512,7 +1512,7 @@ function hasRole(entry, role) {
 	ROLE_ID_TO_STRING.set("android-lead", "Android Lead");
 	ROLE_ID_TO_STRING.set("former-member", "Former Member");
 	ROLE_ID_TO_STRING.set("original-developer", "Original Developer");
-	if ROLE_ID_TO_STRING.has(role) {
+	if (ROLE_ID_TO_STRING.has(role)) {
 		return entry.roles.includes(ROLE_ID_TO_STRING.get(role));
 	}
 	else {
@@ -1525,8 +1525,8 @@ function matches(entry, filter) {
 	if (!filter)
 		return true;
 
-	if (!filter.role_filter != "any") {
-		switch hasRole(entry, filter.role_filter) {
+	if (filter.role_filter != "any") {
+		switch (hasRole(entry, filter.role_filter)) {
 			case -1:
 				console.warn("Invalid role filter!");
 				break;
