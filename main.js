@@ -1488,85 +1488,53 @@ function makeDirectoryCard(obj, id) {
 	return card;
 }
 
-
+function hasRole(entry, role) {
+	const ROLE_ID_TO_STRING = new Map()
+	ROLE_ID_TO_STRING.set("developer", "Developer")
+	ROLE_ID_TO_STRING.set("community-organizer", "Community Organizer")
+	ROLE_ID_TO_STRING.set("moderator", "Moderator")
+	ROLE_ID_TO_STRING.set("reviewer", "Reviewer")
+	ROLE_ID_TO_STRING.set("core-member", "Core Member")
+	ROLE_ID_TO_STRING.set("privateer-potato", "Privateer (Potato)")
+	ROLE_ID_TO_STRING.set("privateer", "Privateer")
+	ROLE_ID_TO_STRING.set("merchant", "Merchant")
+	ROLE_ID_TO_STRING.set("maintainer", "Maintainer")
+	ROLE_ID_TO_STRING.set("oathkeeper", "Oathkeeper")
+	ROLE_ID_TO_STRING.set("code-patrol", "Code Patrol")
+	ROLE_ID_TO_STRING.set("art-patrol", "Art Patrol")
+	ROLE_ID_TO_STRING.set("writing-patrol", "Writing Patrol")
+	ROLE_ID_TO_STRING.set("theme-patrol", "Theme Patrol")
+	ROLE_ID_TO_STRING.set("balance-patrol", "Balance Patrol")
+	ROLE_ID_TO_STRING.set("mission-patrol", "Mission Patrol")
+	ROLE_ID_TO_STRING.set("discord-admin", "Discord Admin")
+	ROLE_ID_TO_STRING.set("github-admin", "GitHub Admin")
+	ROLE_ID_TO_STRING.set("wiki-admin", "Wiki Admin")
+	ROLE_ID_TO_STRING.set("android-lead", "Android Lead")
+	ROLE_ID_TO_STRING.set("former-member", "Former Member")
+	ROLE_ID_TO_STRING.set("original-developer", "Original Developer")
+	if ROLE_ID_TO_STRING.has(role) {
+		return entry.roles.includes(ROLE_ID_TO_STRING.get(role))
+	}
+	else {
+		return -1
+	}
+}
 
 // MARK: Search
 function matches(entry, filter) {
 	if (!filter)
 		return true;
 
-	switch (filter.role_filter) {
-		case "any":
-			break;
-		case "developer":
-			if (!entry.roles.includes("Developer")) return false;
-			break;
-		case "community-organizer":
-			if (!entry.roles.includes("Community Organizer")) return false;
-			break;
-		case "moderator":
-			if (!entry.roles.includes("Moderator")) return false;
-			break;
-		case "reviewer":
-			if (!entry.roles.includes("Reviewer")) return false;
-			break;
-		case "core-member":
-			if (!entry.roles.includes("Core Member")) return false;
-			break;
-		case "privateer-potato":
-			if (!entry.roles.includes("Privateer (Potato)")) return false;
-			break;
-		case "privateer":
-			if (!entry.roles.includes("Privateer")) return false;
-			break;
-		case "merchant":
-			if (!entry.roles.includes("Merchant")) return false;
-			break;
-		case "maintainer":
-			if (!entry.roles.includes("Maintainer")) return false;
-			break;
-		case "oathkeeper":
-			if (!entry.roles.includes("Oathkeeper")) return false;
-			break;
-		case "code-patrol":
-			if (!entry.roles.includes("Code Patrol")) return false;
-			break;
-		case "art-patrol":
-			if (!entry.roles.includes("Art Patrol")) return false;
-			break;
-		case "writing-patrol":
-			if (!entry.roles.includes("Writing Patrol")) return false;
-			break;
-		case "theme-patrol":
-			if (!entry.roles.includes("Theme Patrol")) return false;
-			break;
-		case "balance-patrol":
-			if (!entry.roles.includes("Balance Patrol")) return false;
-			break;
-		case "mission-patrol":
-			if (!entry.roles.includes("Mission Patrol")) return false;
-			break;
-		case "discord-admin":
-			if (!entry.roles.includes("Discord Admin")) return false;
-			break;
-		case "github-admin":
-			if (!entry.roles.includes("GitHub Admin")) return false;
-			break;
-		case "wiki-admin":
-			if (!entry.roles.includes("Wiki Admin")) return false;
-			break;
-		case "android-lead":
-			if (!entry.roles.includes("Android Lead")) return false;
-			break;
-		case "former-member":
-			if (!entry.roles.includes("Former Member")) return false;
-			break;
-		case "original-developer":
-			if (!entry.roles.includes("Original Developer")) return false;
-			break;
-		default:
-			console.warn("Invalid role filter!");
-			break;
+	if (!filter.role_filter != "any") {
+		switch hasRole(entry, filter.role_filter) {
+			case -1:
+				console.warn("Invalid role filter!");
+				break;
+			case false:
+				return false;
+			default:
+				break;
+		}
 	}
 
 	switch (filter.activity_filter) {
