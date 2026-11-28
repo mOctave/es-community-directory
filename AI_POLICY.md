@@ -1,9 +1,9 @@
 # AI Usage Policy
 
-The ES Community Directory is a project made by humans, for humans. If you are a human reading this, first of all: good job! Thank you for reading the documentation and showing an interest in the project. Please make sure that all code, documentation, and graphics you make for ES Community Directory is entirely your own work. In brief:
+The ES Community Directory is a project made by humans, for humans. If you are a human reading this, first of all: good job! Thank you for reading the documentation and showing an interest in the project. Please make sure that all code, documentation, and art you make for the ES Community Directory is entirely your own work. In brief:
 
 - It is okay to ask an LLM for help debugging some code.
-- It is okay to use machine translation (including AI) to translate project documentation into another language so you can understand it better.
+- It is okay to use machine translation (including AI) to translate the project's documentation into another language so you can understand it better.
 - It is okay to get AI feedback on your writing, formatting, or test cases.
 - It is *not* okay to get Claude to fix your buggy code for you.
 - It is *not* okay to get ChatGPT to translate or rewrite your documentation for you. Try your best, and if it's not perfect then I'll help you touch it up myself.
