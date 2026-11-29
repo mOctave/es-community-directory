@@ -1488,29 +1488,30 @@ function makeDirectoryCard(obj, id) {
 	return card;
 }
 
-const ROLE_ID_TO_STRING = new Map();
-ROLE_ID_TO_STRING.set("developer", "Developer");
-ROLE_ID_TO_STRING.set("community-organizer", "Community Organizer");
-ROLE_ID_TO_STRING.set("moderator", "Moderator");
-ROLE_ID_TO_STRING.set("reviewer", "Reviewer");
-ROLE_ID_TO_STRING.set("core-member", "Core Member");
-ROLE_ID_TO_STRING.set("privateer-potato", "Privateer (Potato)");
-ROLE_ID_TO_STRING.set("privateer", "Privateer");
-ROLE_ID_TO_STRING.set("merchant", "Merchant");
-ROLE_ID_TO_STRING.set("maintainer", "Maintainer");
-ROLE_ID_TO_STRING.set("oathkeeper", "Oathkeeper");
-ROLE_ID_TO_STRING.set("code-patrol", "Code Patrol");
-ROLE_ID_TO_STRING.set("art-patrol", "Art Patrol");
-ROLE_ID_TO_STRING.set("writing-patrol", "Writing Patrol");
-ROLE_ID_TO_STRING.set("theme-patrol", "Theme Patrol");
-ROLE_ID_TO_STRING.set("balance-patrol", "Balance Patrol");
-ROLE_ID_TO_STRING.set("mission-patrol", "Mission Patrol");
-ROLE_ID_TO_STRING.set("discord-admin", "Discord Admin");
-ROLE_ID_TO_STRING.set("github-admin", "GitHub Admin");
-ROLE_ID_TO_STRING.set("wiki-admin", "Wiki Admin");
-ROLE_ID_TO_STRING.set("android-lead", "Android Lead");
-ROLE_ID_TO_STRING.set("former-member", "Former Member");
-ROLE_ID_TO_STRING.set("original-developer", "Original Developer");
+const ROLE_ID_TO_STRING = new Map([
+  ["developer", "Developer"],
+  ["community-organizer", "Community Organizer"],
+  ["moderator", "Moderator"],
+  ["reviewer", "Reviewer"],
+  ["core-member", "Core Member"],
+  ["privateer-potato", "Privateer (Potato)"],
+  ["privateer", "Privateer"],
+  ["merchant", "Merchant"],
+  ["maintainer", "Maintainer"],
+  ["oathkeeper", "Oathkeeper"],
+  ["code-patrol", "Code Patrol"],
+  ["art-patrol", "Art Patrol"],
+  ["writing-patrol", "Writing Patrol"],
+  ["theme-patrol", "Theme Patrol"],
+  ["balance-patrol", "Balance Patrol"],
+  ["mission-patrol", "Mission Patrol"],
+  ["discord-admin", "Discord Admin"],
+  ["github-admin", "GitHub Admin"],
+  ["wiki-admin", "Wiki Admin"],
+  ["android-lead", "Android Lead"],
+  ["former-member", "Former Member"],
+  ["original-developer", "Original Developer"]
+]);
 
 function hasRole(entry, role) {
 	if (ROLE_ID_TO_STRING.has(role)) {
