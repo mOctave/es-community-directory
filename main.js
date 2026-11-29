@@ -1513,6 +1513,8 @@ const ROLE_ID_TO_STRING = new Map([
   ["original-developer", "Original Developer"]
 ]);
 
+// MARK: Search
+// Helper function
 function hasRole(entry, role) {
 	if (ROLE_ID_TO_STRING.has(role)) {
 		return entry.roles.includes(ROLE_ID_TO_STRING.get(role));
@@ -1522,7 +1524,7 @@ function hasRole(entry, role) {
 	}
 }
 
-// MARK: Search
+// Main search function
 function matches(entry, filter) {
 	if (!filter)
 		return true;
