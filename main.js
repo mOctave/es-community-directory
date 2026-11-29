@@ -1518,8 +1518,7 @@ const ROLE_ID_TO_STRING = new Map([
 function hasRole(entry, role) {
 	if (ROLE_ID_TO_STRING.has(role)) {
 		return entry.roles.includes(ROLE_ID_TO_STRING.get(role));
-	}
-	else {
+	} else {
 		return -1;
 	}
 }
