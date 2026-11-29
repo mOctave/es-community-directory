@@ -1257,7 +1257,7 @@ document.getElementById("match-case").addEventListener("input", () => {
 function loadDirectoryCards() {
 	let noMatch = true;
 	document.getElementById("card-container").innerHTML = "";
-	for (person in DIRECTORY) {
+	for (let person in DIRECTORY) {
 		if(!matches(DIRECTORY[person], standardFilter))
 			continue;
 
@@ -1277,7 +1277,7 @@ function makeDirectoryCard(obj, id) {
 	let card = obj.projects ? `${TEMPLATE}` : `${NO_PROJECT_TEMPLATE}`;
 
 	// ID
-	card = card.replaceAll("$ID$", person);
+	card = card.replaceAll("$ID$", id);
 
 
 	// Name
@@ -1397,7 +1397,7 @@ function makeDirectoryCard(obj, id) {
 	if (obj.roles) {
 		let noRoleAdded = true;
 		let roleDesc = "";
-		for (role of obj.roles) {
+		for (let role of obj.roles) {
 			const roleClass = ROLE_INFO[role] ? ROLE_INFO[role].class : "other-role";
 			const roleTooltip = ROLE_INFO[role] ? ROLE_INFO[role].tooltip
 				: "This role is not properly defined! Please report this bug.";
@@ -1438,7 +1438,7 @@ function makeDirectoryCard(obj, id) {
 			let noImportantsAdded = true;
 			let allProjects = "";
 			let importantProjects = "";
-			for (project of obj.projects) {
+			for (let project of obj.projects) {
 				const icon = chooseIcon(project.type);
 				allProjects += `<div class="project"><a href="${project.url}">${icon} ${project.name}</a></div>`;
 				if (project.important) {
@@ -1506,13 +1506,14 @@ function matches(entry, filter) {
 		switch (filter.search_mode) {
 			case "standard":
 				if (entry.aka) {
-					for (i in entry.aka) {
+					for (let i in entry.aka) {
 						if (searchFormat(entry.aka[i]).includes(key)) {
 							search_match = true;
 							break;
 						}
 					}
 				}
+				// fall through
 			case "name-contains":
 				if (entry.name && searchFormat(entry.name).includes(key))
 					search_match = true;
@@ -1531,7 +1532,7 @@ function matches(entry, filter) {
 				break;
 			case "projects-contain":
 				if (entry.projects) {
-					for (i in entry.projects) {
+					for (let i in entry.projects) {
 						if (searchFormat(entry.projects[i].name).includes(key)) {
 							search_match = true;
 							break;
@@ -1580,9 +1581,7 @@ function chooseIcon(type) {
 
 
 // MARK: Other Functions
-
-
-
+// eslint-disable-next-line no-unused-vars
 function toggleSearchOptions() {
 	const options = document.getElementById("advanced-search-options");
 	const toggle = document.getElementById("search-option-toggle");
