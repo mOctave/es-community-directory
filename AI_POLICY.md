@@ -6,7 +6,7 @@ The ES Community Directory is a project made by humans, for humans. If you are a
 - It is okay to use machine translation (including AI) to translate the project's documentation into another language so you can understand it better.
 - It is okay to get AI feedback on your writing, formatting, or test cases.
 - It is *not* okay to get Claude to fix your buggy code for you.
-- It is *not* okay to get ChatGPT to translate or rewrite your documentation for you. Try your best, and if it's not perfect then I'll help you touch it up myself.
+- It is *not* okay to get ChatGPT to translate or rewrite your documentation for you. Try your best, and if it's not perfect I'll help you touch it up myself.
 - It is *not* okay to get Copilot to write all your test cases for you.
 
 An exception is made to this policy for people's avatar images. Unless the user requests otherwise, profile pictures should be included as-is, even if they include AI-generated content.
