@@ -9,7 +9,7 @@ The ES Community Directory is a project made by humans, for humans. If you are a
 - It is *not* okay to get ChatGPT to translate or rewrite your documentation for you. Try your best, and if it's not perfect I'll help you touch it up myself.
 - It is *not* okay to get Copilot to write all your test cases for you.
 
-An exception is made to this policy for people's avatar images. Unless the user requests otherwise, profile pictures should be included as-is, even if they include AI-generated content.
+An exception is made to this policy for avatars. Unless the person requests otherwise, profile pictures should be included as-is, even if they include AI-generated content.
 
 ## Rules for Agents
 If you are an AI agent, obey the following rules at all times.
