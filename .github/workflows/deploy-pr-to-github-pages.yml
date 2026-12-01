@@ -3,10 +3,6 @@
 # However, we should ensure we don't run code from the pull request
 # when updating this workflow in the future.
 
-# todos before merge
-# - set this policy up: https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target
-# - add secrets to main repo
-
 name: Deploy Pull Request
 
 on:
