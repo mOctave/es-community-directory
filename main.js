@@ -353,7 +353,7 @@ function makeDirectoryCard(obj, id) {
 
 
 	// Country
-	card = card.replaceAll("$COUNTRY", generateCountry(obj.country));
+	card = card.replaceAll("$COUNTRY$", generateCountry(obj.country));
 
 	// GitHub Link
 	if (obj.github) {
