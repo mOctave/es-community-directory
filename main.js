@@ -1217,6 +1217,8 @@ const COUNTRY_FINDER = new Intl.DisplayNames(["en"], { type: "region", style: "s
 let standardFilter = {
 	search_key: "",
 	search_mode: "standard",
+	activity_filter: "any",
+	role_filter: "any",
 	filter_deck: [],
 	match_case: false
 }
@@ -1228,6 +1230,7 @@ window.addEventListener("load", () => {
 	console.log("Page is loaded. Attempting to load directory cards.");
 	document.getElementById("search-field").value = "";
 	document.getElementById("search-mode").value = "standard";
+	document.getElementById("activity-filter").value = "any";
 	loadDirectoryCards();
 });
 
@@ -1249,6 +1252,14 @@ document.getElementById("search-mode").addEventListener("input", () => {
 
 document.getElementById("match-case").addEventListener("input", () => {
 	standardFilter.match_case = document.getElementById("match-case").checked;
+});
+
+document.getElementById("activity-filter").addEventListener("input", () => {
+	standardFilter.activity_filter = document.getElementById("activity-filter").value;
+});
+
+document.getElementById("role-filter").addEventListener("input", () => {
+	standardFilter.role_filter = document.getElementById("role-filter").value;
 });
 
 
@@ -1493,12 +1504,77 @@ function makeDirectoryCard(obj, id) {
 	return card;
 }
 
-
+const ROLE_ID_TO_STRING = new Map([
+  ["developer", "Developer"],
+  ["community-organizer", "Community Organizer"],
+  ["moderator", "Moderator"],
+  ["reviewer", "Reviewer"],
+  ["core-member", "Core Member"],
+  ["privateer-potato", "Privateer (Potato)"],
+  ["privateer", "Privateer"],
+  ["merchant", "Merchant"],
+  ["maintainer", "Maintainer"],
+  ["oathkeeper", "Oathkeeper"],
+  ["code-patrol", "Code Patrol"],
+  ["art-patrol", "Art Patrol"],
+  ["writing-patrol", "Writing Patrol"],
+  ["theme-patrol", "Theme Patrol"],
+  ["balance-patrol", "Balance Patrol"],
+  ["mission-patrol", "Mission Patrol"],
+  ["discord-admin", "Discord Admin"],
+  ["github-admin", "GitHub Admin"],
+  ["wiki-admin", "Wiki Admin"],
+  ["android-lead", "Android Lead"],
+  ["former-member", "Former Member"],
+  ["original-developer", "Original Developer"]
+]);
 
 // MARK: Search
+// Helper function
+function hasRole(entry, role) {
+	if (ROLE_ID_TO_STRING.has(role)) {
+		return entry.roles.includes(ROLE_ID_TO_STRING.get(role));
+	} else {
+		return -1;
+	}
+}
+
+// Main search function
 function matches(entry, filter) {
 	if (!filter)
 		return true;
+
+	if (filter.role_filter != "any") {
+		switch (hasRole(entry, filter.role_filter)) {
+			case -1:
+				console.warn("Invalid role filter!");
+				break;
+			case false:
+				return false;
+			default:
+				break;
+		}
+	}
+
+	switch (filter.activity_filter) {
+		case "any":
+			break;
+		case "active":
+			if (entry.status !== 0) return false;
+			break;
+		case "inactive":
+			if (entry.status !== 1) return false;
+			break;
+		case "on-hiatus":
+			if (entry.status !== 2) return false;
+			break;
+		case "old-member":
+			if (entry.status !== 3) return false;
+			break;
+		default:
+			console.warn("Invalid activity filter!");
+			break;
+	}
 
 	if (filter.search_key) {
 		let search_match = false;
