@@ -44,7 +44,7 @@ const TEMPLATE = `
 		</div>
 	</div>
 </div>
-`
+`;
 
 const NO_PROJECT_TEMPLATE = `
 <div id="$ID$" class="card">
@@ -66,7 +66,7 @@ const NO_PROJECT_TEMPLATE = `
 		</div>
 	</div>
 </div>
-`
+`;
 
 const ROLE_INFO = {
 	"Developer": {
@@ -156,8 +156,8 @@ const ROLE_INFO = {
 	"Original Developer": {
 		class: "other-role",
 		tooltip: "This person is to blame for the game existing."
-	},
-}
+	}
+};
 
 
 const BADGE_TOOLTIPS = {
@@ -203,8 +203,8 @@ const BADGE_TOOLTIPS = {
 	"syndicate": "This person likes the Syndicate.",
 	"unfettered": "This person likes the Unfettered Hai.",
 	"unfettered lead": "This person has done a lot of work on the Unfettered Hai.",
-	"wanderer": "This person likes the Wanderers.",
-}
+	"wanderer": "This person likes the Wanderers."
+};
 
 const DISCORD_LINK_MAIN = `<a class="badge" href="https://discord.gg/ZeuASSx" linktip="Contact on Endless Sky Community"><img src="https://cdn.discordapp.com/icons/251118043411775489/05594a3abb941d674aff4e6b299f4c72" alt="Link to ESC Discord"/></a>`;
 
@@ -234,7 +234,7 @@ let standardFilter = {
 	search_mode: "standard",
 	filter_deck: [],
 	match_case: false
-}
+};
 
 
 
@@ -273,7 +273,7 @@ function loadDirectoryCards() {
 	let noMatch = true;
 	document.getElementById("card-container").innerHTML = "";
 	for (let person in DIRECTORY) {
-		if(!matches(DIRECTORY[person], standardFilter))
+		if (!matches(DIRECTORY[person], standardFilter))
 			continue;
 
 		noMatch = false;
@@ -459,12 +459,12 @@ function makeDirectoryCard(obj, id) {
 		if (obj.badges) {
 			for (let badge of obj.badges) {
 				let leaderlessbadge = badge.replace(" lead", "");
-				badges += `<span class="badge" linktip="${BADGE_TOOLTIPS[badge]}"><img src="./img/${leaderlessbadge}.png"/></span>`
+				badges += `<span class="badge" linktip="${BADGE_TOOLTIPS[badge]}"><img src="./img/${leaderlessbadge}.png"/></span>`;
 			}
 		}
 
 		if (obj.email) {
-			badges += `<a class="badge" href="mailto:${obj.email}" linktip="Contact by Email"><img src="./img/email.png" alt="[Email]"/></a>`
+			badges += `<a class="badge" href="mailto:${obj.email}" linktip="Contact by Email"><img src="./img/email.png" alt="[Email]"/></a>`;
 		}
 
 		if (obj.discord) {
@@ -560,7 +560,7 @@ function searchFormat(string) {
 
 
 function chooseIcon(type) {
-	switch(type) {
+	switch (type) {
 		case "plugin":
 			return `<span class="fa-solid fa-plug"></span>`;
 		case "fork":
