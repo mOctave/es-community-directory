@@ -484,10 +484,10 @@ function generateProjects(obj) {
 }
 
 
-function generateRoles(obj) {
+function generateRoles(roles) {
 	let noRoleAdded = true;
 	let roleDesc = "";
-	for (let role of obj.roles) {
+	for (let role of roles) {
 		const roleClass = ROLE_INFO[role] ? ROLE_INFO[role].class : "other-role";
 		const roleTooltip = ROLE_INFO[role] ? ROLE_INFO[role].tooltip
 			: "This role is not properly defined! Please report this bug.";
