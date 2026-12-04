@@ -206,12 +206,20 @@ const BADGE_TOOLTIPS = {
 	"wanderer": "This person likes the Wanderers."
 };
 
-const DISCORD_LINK_MAIN = `<a class="badge" href="https://discord.gg/ZeuASSx" linktip="Contact on Endless Sky Community"><img src="https://cdn.discordapp.com/icons/251118043411775489/05594a3abb941d674aff4e6b299f4c72" alt="Link to ESC Discord"/></a>`;
-
-const DISCORD_LINK_S6 = `<a class="badge" href="https://discord.gg/mPxk4JuTPq" linktip="Contact on Swizzle 6"><img src="https://cdn.discordapp.com/icons/844344915454722089/4920da11ee3ba4250c03a5269bad9ae6" alt="Link to Swizzle 6 Discord"/></a>`;
-
-const DISCORD_LINK_MAFIA = `<a class="badge linktip" href="https://discord.gg/cW9tbcPvJ6" linktip="Contact on ES Mafia"><img src="https://cdn.discordapp.com/icons/364791686225985537/fb67eaea7cbd9b19144bf930b8757af1" alt="Link to ES Mafia Discord"/></a>`;
-
+const DISCORD_DESCS = {
+	main: `<a class="badge" href="https://discord.gg/ZeuASSx"`
+		+ `linktip="Contact on Endless Sky Community">`
+		+ `<img src="https://cdn.discordapp.com/icons/251118043411775489/05594a3abb941d674aff4e6b299f4c72"`
+		+ `alt="Link to ESC Discord"/></a>`,
+	s6: `<a class="badge" href="https://discord.gg/mPxk4JuTPq"`
+		+ `linktip="Contact on Swizzle 6">`
+		+ `<img src="https://cdn.discordapp.com/icons/844344915454722089/4920da11ee3ba4250c03a5269bad9ae6"`
+		+ `alt="Link to Swizzle 6 Discord"/></a>`,
+	mafia: `<a class="badge" href="https://discord.gg/cW9tbcPvJ6"`
+		+ `linktip="Contact on ES Mafia">`
+		+ `<img src="https://cdn.discordapp.com/icons/364791686225985537/fb67eaea7cbd9b19144bf930b8757af1"`
+		+ `alt="Link to ES Mafia Discord"/></a>`
+};
 
 const STATUS_CLASSES = [
 	"active",
@@ -227,13 +235,30 @@ const STATUS_DESCRIPTORS = [
 	"Old Member"
 ];
 
+
+const AKA_CLASSES = {
+	name: "fa-solid fa-user",
+	discord: "fa-brands fa-discord",
+	github: "fa-brands fa-github",
+	reddit: "fa-brands fa-reddit",
+	steam: "fa-brands fa-steam"
+};
+
+const ICONS = {
+	"plugin": `<span class="fa-solid fa-plug"></span>`,
+	"fork": `<span class="fa-solid fa-code-fork"></span>`,
+	"tool": `<span class="fa-solid fa-gear"></span>`,
+	"document": `<span class="fa-regular fa-file"></span>`,
+	"other": `<span class="fa-solid fa-link"></span>`
+};
+
 // MARK: Global Variables
 const COUNTRY_FINDER = new Intl.DisplayNames(["en"], { type: "region", style: "short" });
 let standardFilter = {
-	search_key: "",
-	search_mode: "standard",
-	filter_deck: [],
-	match_case: false
+	searchKey: "",
+	searchMode: "standard",
+	filterDeck: [],
+	matchCase: false
 };
 
 
@@ -247,23 +272,23 @@ window.addEventListener("load", () => {
 });
 
 document.getElementById("search-field").addEventListener("input", () => {
-	standardFilter.search_key = document.getElementById("search-field").value;
+	standardFilter.searchKey = document.getElementById("search-field").value;
 });
-document.getElementById("search-field").addEventListener("keyup", ({key}) => {
+document.getElementById("search-field").addEventListener("keyup", ({ key }) => {
 	if (key === "Enter")
 		loadDirectoryCards();
 });
 
 document.getElementById("search-mode").addEventListener("input", () => {
-	standardFilter.search_mode = document.getElementById("search-mode").value;
+	standardFilter.searchMode = document.getElementById("search-mode").value;
 });
 
 document.getElementById("search-mode").addEventListener("input", () => {
-	standardFilter.search_mode = document.getElementById("search-mode").value;
+	standardFilter.searchMode = document.getElementById("search-mode").value;
 });
 
 document.getElementById("match-case").addEventListener("input", () => {
-	standardFilter.match_case = document.getElementById("match-case").checked;
+	standardFilter.matchCase = document.getElementById("match-case").checked;
 });
 
 
@@ -328,23 +353,8 @@ function makeDirectoryCard(obj, id) {
 
 
 	// Country
-	try {
-		const countryName = COUNTRY_FINDER.of(obj.country.toUpperCase());
-
-		if (countryName === "XX") {
-			card = card.replaceAll("$COUNTRY$", `🏴‍☠️ Nowhere`);
-		} else {
-			const flag = Array.from(obj.country.toUpperCase())
-				.map(char => String.fromCodePoint(char.charCodeAt(0) + 127397)).join("");
-
-			card = card.replaceAll("$COUNTRY$", `${flag} ${countryName}`);
-		}
-	} catch (e) {
-		if (obj.country)
-			console.warn(e);
-
-		card = card.replaceAll("$COUNTRY$", `🌎 Earth`);
-	}
+	const countryName = COUNTRY_FINDER.of(obj.country.toUpperCase());
+	card = card.replaceAll("$COUNTRY", generateCountry(countryName));
 
 
 	// GitHub Link
@@ -357,53 +367,20 @@ function makeDirectoryCard(obj, id) {
 		card = card.replaceAll("$GITHUB$", "");
 	}
 
-
 	// AKA Labels
-	try {
-		let akaLabels = "";
+	let akaLabels = "";
 
-		if (obj.aka.name) {
-			akaLabels += `<span class="aka-label"><span class="fa-solid fa-user"></span>&nbsp;${obj.aka.name}</span>`;
-		}
-
-		if (obj.aka.discord) {
-			akaLabels += `<span class="aka-label"><span class="fa-brands fa-discord"></span>&nbsp;${obj.aka.discord}</span>`;
-		}
-
-		if (obj.aka.github) {
-			akaLabels += `<span class="aka-label"><span class="fa-brands fa-github"></span>&nbsp;${obj.aka.github}</span>`;
-		}
-
-		if (obj.aka.reddit) {
-			akaLabels += `<span class="aka-label"><span class="fa-brands fa-reddit"></span>&nbsp;${obj.aka.reddit}</span>`;
-		}
-
-		if (obj.aka.steam) {
-			akaLabels += `<span class="aka-label"><span class="fa-brands fa-steam"></span>&nbsp;${obj.aka.steam}</span>`;
-		}
-
-		card = card.replaceAll("$AKA-LABELS$", akaLabels);
-
-	} catch {
-		card = card.replaceAll("$AKA-LABELS$", "");
+	// TODO: Reintroduce error handling
+	for (let i in obj.aka) {
+		akaLabels += `<span class="aka-label"><span class="${AKA_CLASSES[i]}"></span>&nbsp;${obj.aka[i]}</span>`;
 	}
+
+	card = card.replaceAll("$AKA-LABELS$", akaLabels);
 
 
 	// Roles
 	if (obj.roles) {
-		let noRoleAdded = true;
-		let roleDesc = "";
-		for (let role of obj.roles) {
-			const roleClass = ROLE_INFO[role] ? ROLE_INFO[role].class : "other-role";
-			const roleTooltip = ROLE_INFO[role] ? ROLE_INFO[role].tooltip
-				: "This role is not properly defined! Please report this bug.";
-			if (!noRoleAdded)
-				roleDesc += " • ";
-
-			roleDesc += `<span class="${roleClass}" tooltip="${roleTooltip}">${role}</span>`;
-			noRoleAdded = false;
-		}
-		card = card.replaceAll("$ROLES$", roleDesc);
+		card = card.replaceAll("$ROLES$", generateRoles(obj.roles));
 	} else {
 		console.warn(`No valid roles for "${id}"...`);
 		card = card.replaceAll("$ROLES$", "");
@@ -431,22 +408,10 @@ function makeDirectoryCard(obj, id) {
 	// Projects
 	try {
 		if (obj.projects) {
-			let noImportantsAdded = true;
-			let allProjects = "";
-			let importantProjects = "";
-			for (let project of obj.projects) {
-				const icon = chooseIcon(project.type);
-				allProjects += `<div class="project"><a href="${project.url}">${icon} ${project.name}</a></div>`;
-				if (project.important) {
-					if (!noImportantsAdded)
-						importantProjects += " • ";
+			const projects = generateProjects(obj);
 
-					importantProjects += `<span class="project"><a href="${project.url}">${project.name}</a></span>`;
-					noImportantsAdded = false;
-				}
-			}
-			card = card.replaceAll("$PROJECTS$", allProjects)
-				.replaceAll("$IMPORTANT-PROJECTS$", importantProjects);
+			card = card.replaceAll("$PROJECTS$", projects[0])
+				.replaceAll("$IMPORTANT-PROJECTS$", projects[1]);
 		}
 	} catch (e) {
 		console.error(e);
@@ -459,26 +424,19 @@ function makeDirectoryCard(obj, id) {
 		if (obj.badges) {
 			for (let badge of obj.badges) {
 				let leaderlessbadge = badge.replace(" lead", "");
-				badges += `<span class="badge" linktip="${BADGE_TOOLTIPS[badge]}"><img src="./img/${leaderlessbadge}.png"/></span>`;
+
+				badges += `<span class="badge" linktip="${BADGE_TOOLTIPS[badge]}">`
+					+ `<img src="./img/${leaderlessbadge}.png"/></span>`;
 			}
 		}
 
 		if (obj.email) {
-			badges += `<a class="badge" href="mailto:${obj.email}" linktip="Contact by Email"><img src="./img/email.png" alt="[Email]"/></a>`;
+			badges += `<a class="badge" href="mailto:${obj.email}" linktip="Contact by Email">`
+				+ `<img src="./img/email.png" alt="[Email]"/></a>`;
 		}
 
 		if (obj.discord) {
-			switch (obj.discord) {
-				case "main":
-					badges += DISCORD_LINK_MAIN;
-					break;
-				case "s6":
-					badges += DISCORD_LINK_S6;
-					break;
-				case "mafia":
-					badges += DISCORD_LINK_MAFIA;
-					break;
-			}
+			badges += DISCORD_DESCS[obj.discord];
 		}
 
 		card = card.replaceAll("$BADGES$", badges);
@@ -489,6 +447,60 @@ function makeDirectoryCard(obj, id) {
 	return card;
 }
 
+function generateCountry(id) {
+	if (id === "XX") {
+		return "🏴‍☠️ Nowhere";
+	}
+	try {
+		const flag = Array.from(id.toUpperCase())
+			.map(char => String.fromCodePoint(char.charCodeAt(0) + 127397)).join("");
+
+		return `${flag} ${id}`;
+	} catch (e) {
+		if (id)
+			console.warn(e);
+
+		return "🌎 Earth";
+	}
+}
+
+
+function generateProjects(obj) {
+	let noImportantsAdded = true;
+	let allProjects = "";
+	let importantProjects = "";
+	for (let project of obj.projects) {
+		const icon = ICONS[project.type];
+		allProjects += `<div class="project"><a href="${project.url}">${icon} ${project.name}</a></div>`;
+		if (project.important) {
+			if (!noImportantsAdded)
+				importantProjects += " • ";
+
+			importantProjects += `<span class="project"><a href="${project.url}">${project.name}</a></span>`;
+			noImportantsAdded = false;
+		}
+	}
+	return [allProjects, importantProjects];
+}
+
+
+function generateRoles(obj) {
+	let noRoleAdded = true;
+	let roleDesc = "";
+	for (let role of obj.roles) {
+		const roleClass = ROLE_INFO[role] ? ROLE_INFO[role].class : "other-role";
+		const roleTooltip = ROLE_INFO[role] ? ROLE_INFO[role].tooltip
+			: "This role is not properly defined! Please report this bug.";
+		if (!noRoleAdded)
+			roleDesc += " • ";
+
+		roleDesc += `<span class="${roleClass}" tooltip="${roleTooltip}">${role}</span>`;
+		noRoleAdded = false;
+	}
+
+	return roleDesc;
+}
+
 
 
 // MARK: Search
@@ -496,43 +508,36 @@ function matches(entry, filter) {
 	if (!filter)
 		return true;
 
-	if (filter.search_key) {
-		let search_match = false;
-		const key = searchFormat(filter.search_key);
-		switch (filter.search_mode) {
+	if (filter.searchKey) {
+		let searchMatch = false;
+		const key = searchFormat(filter.searchKey);
+		switch (filter.searchMode) {
 			case "standard":
 				if (entry.aka) {
-					for (let i in entry.aka) {
-						if (searchFormat(entry.aka[i]).includes(key)) {
-							search_match = true;
-							break;
-						}
+					if (searchArray(entry.aka, key)) {
+						searchMatch = true;
+						break;
 					}
 				}
 				// fall through
 			case "name-contains":
-				if (entry.name && searchFormat(entry.name).includes(key))
-					search_match = true;
+				genericSearch(entry.name, String.prototype.includes, key);
 				break;
 			case "name-starts-with":
-				if (entry.name && searchFormat(entry.name).startsWith(key))
-					search_match = true;
+				genericSearch(entry.name, String.prototype.startsWith, key);
 				break;
 			case "name-regex":
-				if (entry.name && entry.name.search(new RegExp(filter.search_key)) >= 0)
-					search_match = true;
+				if (entry.name && entry.name.search(new RegExp(filter.searchKey)) >= 0)
+					searchMatch = true;
 				break;
 			case "description-contains":
-				if (entry.description && searchFormat(entry.description).includes(key))
-					search_match = true;
+				genericSearch(entry.description, String.prototype.includes, key);
 				break;
 			case "projects-contain":
 				if (entry.projects) {
-					for (let i in entry.projects) {
-						if (searchFormat(entry.projects[i].name).includes(key)) {
-							search_match = true;
-							break;
-						}
+					if (searchArray(entry.projects, key)) {
+						searchMatch = true;
+						break;
 					}
 				}
 				break;
@@ -541,11 +546,26 @@ function matches(entry, filter) {
 				break;
 		}
 
-		if (search_match === false)
+		if (searchMatch === false)
 			return false;
 	}
 
 	return true;
+}
+
+function searchArray(arr, key) {
+	for (let i in arr) {
+		if (searchFormat(arr[i]).includes(key)) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+
+function genericSearch(str, f, key) {
+	return str && searchFormat(str).f(key);
 }
 
 
@@ -556,24 +576,6 @@ function searchFormat(string) {
 
 	return output;
 }
-
-
-
-function chooseIcon(type) {
-	switch (type) {
-		case "plugin":
-			return `<span class="fa-solid fa-plug"></span>`;
-		case "fork":
-			return `<span class="fa-solid fa-code-fork"></span>`;
-		case "tool":
-			return `<span class="fa-solid fa-gear"></span>`;
-		case "document":
-			return `<span class="fa-regular fa-file"></span>`;
-		default:
-			return `<span class="fa-solid fa-link"></span>`;
-	}
-}
-
 
 
 // MARK: Other Functions
