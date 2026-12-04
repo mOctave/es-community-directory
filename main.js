@@ -279,6 +279,8 @@ document.getElementById("search-field").addEventListener("keyup", ({ key }) => {
 		loadDirectoryCards();
 });
 
+document.getElementById("search-option-toggle").addEventListener("click", toggleSearchOptions);
+
 document.getElementById("search-mode").addEventListener("input", () => {
 	standardFilter.searchMode = document.getElementById("search-mode").value;
 });
@@ -344,12 +346,7 @@ function makeDirectoryCard(obj, id) {
 
 
 	// Pronouns
-	if (obj.pronouns) {
-		card = card.replaceAll("$PRONOUNS$", obj.pronouns);
-	} else {
-		console.warn(`No valid pronouns for "${id}"...`);
-		card = card.replaceAll("$PRONOUNS$", "they/them");
-	}
+	card = card.replaceAll("$PRONOUNS$", obj.pronouns ?? "they/them");
 
 
 	// Country
@@ -386,21 +383,11 @@ function makeDirectoryCard(obj, id) {
 
 
 	// Description
-	if (obj.description) {
-		card = card.replaceAll("$DESCRIPTION$", obj.description);
-	} else {
-		console.warn(`No valid description for "${id}"...`);
-		card = card.replaceAll("$DESCRIPTION$", "A member of the Endless Sky community.");
-	}
+	card = card.replaceAll("$DESCRIPTION$", obj.description, "A member of the Endless Sky community.");
 
 
 	// Quote
-	if (obj.quote) {
-		card = card.replaceAll("$QUOTE$", obj.quote);
-	} else {
-		console.warn(`No valid quote for "${id}"...`);
-		card = card.replaceAll("$QUOTE$", "\"There's nothing to see here.\"");
-	}
+	card = card.replaceAll("$QUOTE$", obj.quote ?? "\"There's nothing to see here.\"");
 
 
 	// Projects
@@ -510,36 +497,35 @@ function matches(entry, filter) {
 
 	if (filter.searchKey) {
 		let searchMatch = false;
-		const key = searchFormat(filter.searchKey);
+		const key = filter.searchKey;
+		// There might still be a better way to implement this; I was having fun
 		switch (filter.searchMode) {
 			case "standard":
-				if (entry.aka) {
-					if (searchArray(entry.aka, key)) {
-						searchMatch = true;
-						break;
-					}
+				if (searchArray(entry.aka, String.prototype.includes, key)) {
+					searchMatch = true;
+					break;
 				}
 				// fall through
 			case "name-contains":
-				genericSearch(entry.name, String.prototype.includes, key);
+				console.log(entry.name + ": " + searchMatch);
+				searchMatch ||= genericSearch(entry.name, String.prototype.includes, key);
+				console.log(entry.name + ": " + searchMatch);
 				break;
 			case "name-starts-with":
-				genericSearch(entry.name, String.prototype.startsWith, key);
+				searchMatch ||= genericSearch(entry.name, String.prototype.startsWith, key);
 				break;
 			case "name-regex":
-				if (entry.name && entry.name.search(new RegExp(filter.searchKey)) >= 0)
+				if (entry.name && entry.name.search(new RegExp(key)) >= 0)
 					searchMatch = true;
 				break;
 			case "description-contains":
-				genericSearch(entry.description, String.prototype.includes, key);
+				searchMatch ||= genericSearch(entry.description, String.prototype.includes, key);
 				break;
 			case "projects-contain":
-				if (entry.projects) {
-					if (searchArray(entry.projects, key)) {
-						searchMatch = true;
-						break;
-					}
-				}
+				if (!entry.projects)
+					break;
+
+				searchMatch ||= searchArray(entry.projects.map(x => x.name), String.prototype.includes, key);
 				break;
 			default:
 				console.warn("Invalid search mode!");
@@ -553,11 +539,14 @@ function matches(entry, filter) {
 	return true;
 }
 
-function searchArray(arr, key) {
+function searchArray(arr, f, key) {
+	if (!arr)
+		return false;
+
+	// Using in means this also works for objects
 	for (let i in arr) {
-		if (searchFormat(arr[i]).includes(key)) {
+		if (genericSearch(arr[i], f, key))
 			return true;
-		}
 	}
 
 	return false;
@@ -565,7 +554,7 @@ function searchArray(arr, key) {
 
 
 function genericSearch(str, f, key) {
-	return str && searchFormat(str).f(key);
+	return str && f.call(searchFormat(str), searchFormat(key));
 }
 
 
@@ -579,8 +568,7 @@ function searchFormat(string) {
 
 
 // MARK: Other Functions
-// eslint-disable-next-line no-unused-vars
-function toggleSearchOptions() {
+export function toggleSearchOptions() {
 	const options = document.getElementById("advanced-search-options");
 	const toggle = document.getElementById("search-option-toggle");
 	if (options.classList.contains("nodisplay")) {
