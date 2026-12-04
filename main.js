@@ -353,9 +353,7 @@ function makeDirectoryCard(obj, id) {
 
 
 	// Country
-	const countryName = COUNTRY_FINDER.of(obj.country.toUpperCase());
-	card = card.replaceAll("$COUNTRY", generateCountry(countryName));
-
+	card = card.replaceAll("$COUNTRY", generateCountry(obj.country));
 
 	// GitHub Link
 	if (obj.github) {
@@ -448,14 +446,16 @@ function makeDirectoryCard(obj, id) {
 }
 
 function generateCountry(id) {
-	if (id === "XX") {
+	if (id.toUpperCase() === "XX") {
 		return "🏴‍☠️ Nowhere";
 	}
 	try {
+		const name = COUNTRY_FINDER.of(id.toUpperCase());
+
 		const flag = Array.from(id.toUpperCase())
 			.map(char => String.fromCodePoint(char.charCodeAt(0) + 127397)).join("");
 
-		return `${flag} ${id}`;
+		return `${flag} ${name}`;
 	} catch (e) {
 		if (id)
 			console.warn(e);
