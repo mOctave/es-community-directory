@@ -365,7 +365,6 @@ function makeDirectoryCard(obj, id) {
 	// AKA Labels
 	let akaLabels = "";
 
-	// TODO: Reintroduce error handling
 	for (let i in obj.aka) {
 		akaLabels += `<span class="aka-label"><span class="${AKA_CLASSES[i]}"></span>&nbsp;${obj.aka[i]}</span>`;
 	}
