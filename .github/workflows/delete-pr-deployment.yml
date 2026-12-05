@@ -2,6 +2,8 @@ name: Delete PR Deployment
 
 on:
   pull_request_target:
+    branches:
+      - main
     types:
       - closed
 
