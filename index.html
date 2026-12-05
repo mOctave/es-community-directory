@@ -76,7 +76,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 			<button id="search-button" name="search-button" onclick="loadDirectoryCards()">Go!</button>
 		</div>
 		<div id="advanced-search-options" class="nodisplay">
-			<label for="search-mode">Search Mode</label>
+			<label for="search-mode" class="search-element">Search Mode</label>
 			<select id="search-mode" name="search-mode">
 				<option value="standard">Name or Aliases Contain</option>
 				<option value="name-contains">Name Contains</option>
@@ -87,7 +87,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 			</select>
 			<label for="match-case">Match Case</label>
 			<input type="checkbox" id="match-case" class="searchcheckbox" name="match-case" vale="Match Case"/>
-			<label for="activity-filter">Activity Level</label>
+			<label for="activity-filter" class="search-element">Activity Level</label>
 			<select id="activity-filter" name="activity-filter" onchange="loadDirectoryCards()">
 				<option value="any">Any</option>
 				<option value="active">Active</option>
@@ -95,7 +95,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 				<option value="on-hiatus">On Hiatus</option>
 				<option value="old-member">Old Member</option>
 			</select>
-			<label for="role-filter">Roles</label>
+			<label for="role-filter" class="search-element">Roles</label>
 			<select id="role-filter" name="role-filter" onchange="loadDirectoryCards()">
 				<option value="any">Any</option>
 				<option value="developer">Developer</option>
