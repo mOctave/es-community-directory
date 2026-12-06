@@ -279,6 +279,8 @@ document.getElementById("search-field").addEventListener("keyup", ({ key }) => {
 		loadDirectoryCards();
 });
 
+document.getElementById("search-button").addEventListener("click", loadDirectoryCards);
+
 document.getElementById("search-option-toggle").addEventListener("click", toggleSearchOptions);
 
 document.getElementById("search-mode").addEventListener("input", () => {
