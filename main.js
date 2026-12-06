@@ -261,7 +261,7 @@ let standardFilter = {
 	roleFilter: "any",
 	filterDeck: [],
 	matchCase: false
-}
+};
 
 
 
@@ -297,11 +297,11 @@ document.getElementById("match-case").addEventListener("input", () => {
 });
 
 document.getElementById("activity-filter").addEventListener("input", () => {
-	standardFilter.activity_filter = document.getElementById("activity-filter").value;
+	standardFilter.activityFilter = document.getElementById("activity-filter").value;
 });
 
 document.getElementById("role-filter").addEventListener("input", () => {
-	standardFilter.role_filter = document.getElementById("role-filter").value;
+	standardFilter.roleFilter = document.getElementById("role-filter").value;
 });
 
 
