@@ -508,9 +508,7 @@ function matches(entry, filter) {
 				}
 				// fall through
 			case "name-contains":
-				console.log(entry.name + ": " + searchMatch);
 				searchMatch ||= genericSearch(entry.name, String.prototype.includes, key);
-				console.log(entry.name + ": " + searchMatch);
 				break;
 			case "name-starts-with":
 				searchMatch ||= genericSearch(entry.name, String.prototype.startsWith, key);
