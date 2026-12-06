@@ -62,6 +62,16 @@ a:hover {
 	font-style: italic;
 }
 
+.centred-link {
+	background: none;
+	border: none;
+	color: #48f;
+	width: 100%;
+	text-align: center;
+	display: block;
+	cursor: pointer;
+	font-size: small;
+}
 
 
 /*
@@ -281,15 +291,6 @@ MARK: Search and Filtering
 	background-color: #4ad;
 }
 
-#search-option-toggle {
-	background: none;
-	border: none;
-	color: #48f;
-	width: 100%;
-	text-align: center;
-	cursor: pointer;
-}
-
 #search-option-toggle:hover {
 	color: #4ad;
 }
@@ -322,6 +323,7 @@ MARK: Search and Filtering
 	margin-left: 10px;
 	margin-right: 30px;
 }
+
 
 /*
 MARK: Role Colours

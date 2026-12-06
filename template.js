@@ -23,7 +23,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 // me to copy this. Thanks!
 // Oh, and it would be awesome if you removed the rest of the comments.
 
-	// Template
+// MARK
+export const TEMPLATE = {
 	template: {
 		// Your preferred or most common username.
 		name: "Template",
@@ -92,3 +93,4 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 		// sheragi | subsidurial | successor | syndicate | unfettered | wanderer
 		badges: ["compass"],
 	},
+};

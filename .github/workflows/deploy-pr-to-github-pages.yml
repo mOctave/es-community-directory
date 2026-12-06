@@ -1,0 +1,108 @@
+# Running code from someone else's repository isn't always safe.
+# Currently this workflow does nothing but copy files, so we're fine.
+# However, we should ensure we don't run code from the pull request
+# when updating this workflow in the future.
+
+name: Deploy Pull Request
+
+on:
+  pull_request_target:
+    types:
+      - opened
+      - reopened
+      - synchronize
+
+permissions:
+  contents: write
+  id-token: write
+  issues: write
+  pages: write
+  pull-requests: write
+
+jobs:
+  deploy-pull-request:
+    runs-on: ubuntu-latest
+    environment:
+      name: "pr-${{ github.event.pull_request.number }}-deployment"
+      url: ${{ steps.report-deployment.outputs.preview-url }}
+    env:
+      GITHUB_TOKEN: ${{ secrets.DEPLOY_KEY }}
+      PR_NUM: ${{ github.event.pull_request.number }}
+      REPO_NAME: "pr-${{ github.event.pull_request.number }}-deployment"
+      REPO_OWNER: "es-community-directory"
+    steps:
+      - name: Create Repository
+        if: github.event.action != 'synchronize'
+        run: |
+          echo "Creating repository..."
+          gh repo create "${{ env.REPO_OWNER }}/${{ env.REPO_NAME }}" --public --description "Deployment repository for pull request #${{ env.PR_NUM }}."
+      - name: Clone PR Code
+        uses: actions/checkout@v7
+        with:
+          allow-unsafe-pr-checkout: true
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Squash and Commit
+        run: |
+          echo "Removing .git folder..."
+          rm -rf .git
+          git init
+          git branch -m gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          echo "Committing changes..."
+          git add *
+          git commit -m "Codebase from pull request #${{ env.PR_NUM }}"
+          echo "Committed pull request codebase!"
+      - name: Push
+        run: |
+          echo "Pushing codebase to new repository..."
+          git remote add origin https://${{ env.GITHUB_TOKEN }}@github.com/${{ env.REPO_OWNER }}/${{ env.REPO_NAME }}.git
+          git push -u origin gh-pages --force
+          echo "Repository data pushed!"
+      - name: Request GitHub Pages deployment
+        run: |
+          echo "Attempting to deploy to GitHub Pages..."
+          gh api \
+            --method POST \
+            --silent \
+            --include \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2026-03-10" \
+            /repos/${{ env.REPO_OWNER }}/${{ env.REPO_NAME }}/pages/builds || true
+          echo "Deployment requested!"
+      - name: Wait for deployment to finish
+        run: |
+          sleep 5
+
+          count=0
+
+          while true; do
+            ((++count))
+            if ((count > 100)); then
+              echo "Waited too long, exiting loop..."
+              exit 1
+            fi
+
+            STATUS=$(gh api "repos/${{ env.REPO_OWNER }}/${{ env.REPO_NAME }}/pages/builds/latest" --jq '.status')
+
+            if [ "$STATUS" = "built" ]; then
+              echo "Deployment complete!"
+              break
+            fi
+
+            sleep 3
+          done
+      - name: Add PR Comment
+        if: github.event.action == 'opened'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          echo "Commenting on PR..."
+          gh pr comment ${{ env.PR_NUM }} --repo ${{ github.event.repository.full_name }} --body "A preview of this pull request can be found [here](https://${{ env.REPO_OWNER }}.github.io/${{ env.REPO_NAME }})."
+      - name: Report Deployment to GitHub
+        id: report-deployment
+        run: |
+          echo "Reporting deployment..."
+          echo "preview-url=https://${{ env.REPO_OWNER }}.github.io/${{ env.REPO_NAME }}" >> $GITHUB_OUTPUT
+          echo "Done!"

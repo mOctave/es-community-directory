@@ -32,12 +32,12 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 		<link rel="icon" href="img/icon.svg"/>
 	</head>
 	<body>
-		<h1>Endless Sky Community Directory</h1>
+		<h1 id="top">Endless Sky Community Directory</h1>
 		<p>Welcome to the Endless Sky Community Directory! If you've suddenly forgotten who a member of the community actually is, you've come to the right place.</p>
 		<h2>Roles</h2>
 		<h3 class="developer">Developer</h3>
 		<p>Developers are the people with write access to the GitHub repository. That means they're the ones who have the final say on what gets into the game and what doesn't. Right now, the following people are active* devs for Endless Sky:</p>
-		<p><a href="#derpy-horse">Derpy Horse (Amazinite) - Lead Dev</a> • <a href="#anarchist2">Anarchist2</a> • <a href="#petervdmeer">petervdmeer</a> • <a href="#quantumshark">Quantumshark (DoomKorath)</a> • <a href="#roadrunner56">roadrunner56</a> • <a href="#saugia">Saugia</a> • <a href="#tibetiroka">tibetiroka</a> • <a href="#tomgoodidea">TomGoodIdea</a> • <a href="#warp_core">warp_core</a></p>
+		<p><a href="#derpy_horse">Derpy Horse (Amazinite) - Lead Dev</a> • <a href="#anarchist2">Anarchist2</a> • <a href="#petervdmeer">petervdmeer</a> • <a href="#quantumshark">Quantumshark (DoomKorath)</a> • <a href="#roadrunner56">roadrunner56</a> • <a href="#saugia">Saugia</a> • <a href="#tibetiroka">tibetiroka</a> • <a href="#tomgoodidea">TomGoodIdea</a> • <a href="#warp_core">warp_core</a></p>
 		<p>Some developers also have maintenance access to the repository. These devs can be identified by the <span class="maintainer">Maintainer</span> role on their card.</p>
 
 		<h3 class="community-organizer">Community Organizer</h3>
@@ -122,11 +122,13 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 				<option value="original-developer">Original Developer</option>
 			</select>
 		</div>
-		<button id="search-option-toggle" onclick="toggleSearchOptions()">More Options</button>
+		<button id="search-option-toggle" class="centred-link">More Options</button>
 		<hr/>
 		<div id="card-container" class="card-container"></div>
 		<hr/>
-		<script src="main.js"></script>
+		<a class="centred-link" href="#directory">Back to Top</a>
+		<script type="module" src="main.js">
+		</script>
 		<script src="https://kit.fontawesome.com/7bac134937.js" crossorigin="anonymous"></script>
 	</body>
 </html>
