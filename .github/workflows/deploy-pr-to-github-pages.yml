@@ -7,6 +7,13 @@ name: Deploy Pull Request
 
 on:
   pull_request_target:
+    branches:
+      - main
+    paths:
+      - '*.css'
+      - '*.js'
+      - '*.html'
+      - 'img/**'
     types:
       - opened
       - reopened

@@ -2,6 +2,13 @@ name: Delete PR Deployment
 
 on:
   pull_request_target:
+    branches:
+      - main
+    paths:
+      - '*.css'
+      - '*.js'
+      - '*.html'
+      - 'img/**'
     types:
       - closed
 
