@@ -279,6 +279,8 @@ document.getElementById("search-field").addEventListener("keyup", ({ key }) => {
 		loadDirectoryCards();
 });
 
+document.getElementById("search-button").addEventListener("click", loadDirectoryCards);
+
 document.getElementById("search-option-toggle").addEventListener("click", toggleSearchOptions);
 
 document.getElementById("search-mode").addEventListener("input", () => {
@@ -506,9 +508,7 @@ function matches(entry, filter) {
 				}
 				// fall through
 			case "name-contains":
-				console.log(entry.name + ": " + searchMatch);
 				searchMatch ||= genericSearch(entry.name, String.prototype.includes, key);
-				console.log(entry.name + ": " + searchMatch);
 				break;
 			case "name-starts-with":
 				searchMatch ||= genericSearch(entry.name, String.prototype.startsWith, key);
