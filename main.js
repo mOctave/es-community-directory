@@ -543,7 +543,7 @@ function matches(entry, filter) {
 		return true;
 
 	if (filter.roleFilter != "any") {
-		switch (hasRole(entry, filter.role_filter)) {
+		switch (hasRole(entry, filter.roleFilter)) {
 			case -1:
 				console.warn("Invalid role filter!");
 				break;
