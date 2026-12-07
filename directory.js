@@ -136,7 +136,7 @@ export const DIRECTORY = {
 		pronouns: "he/him",
 		country: "",
 		github: "https://github.com/BobbyCobby",
-		roles: ["Merchant"],
+		roles: ["Privateer"],
 		description: `Primarily working on a soundtrack for ES. Also learning content creating and 3D modeling, and a maintainer of this site.`,
 		quote: `"Yep, installing the Korath's largest afterburner on a Navy Carrier definitely makes it faster."`,
 		email: "",
