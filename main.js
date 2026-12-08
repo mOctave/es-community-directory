@@ -529,11 +529,9 @@ function generateRoles(roles) {
 // MARK: Search
 // Helper function
 function hasRole(entry, role) {
-	if (role in ROLE_ID_TO_STRING) {
+	if (role in ROLE_ID_TO_STRING)
 		return entry.roles.includes(ROLE_ID_TO_STRING[role]);
-	} else {
-		return -1;
-	}
+	return -1;
 }
 
 // Main search function
@@ -541,7 +539,7 @@ function matches(entry, filter) {
 	if (!filter)
 		return true;
 
-	if (filter.roleFilter != "any") {
+	if (filter.roleFilter !== "any") {
 		switch (hasRole(entry, filter.roleFilter)) {
 			case -1:
 				console.warn("Invalid role filter!");
