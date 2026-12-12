@@ -531,8 +531,7 @@ function generateRoles(roles) {
 // MARK: Search
 // Helper function
 function hasRole(entry, role) {
-	if (role in ROLE_ID_TO_STRING)
-		return entry.roles.includes(ROLE_ID_TO_STRING[role]);
+	if (Object.hasOwn(ROLE_ID_TO_STRING, role)) return entry.roles.includes(ROLE_ID_TO_STRING[role]);
 	return -1;
 }
 
