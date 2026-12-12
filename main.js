@@ -323,10 +323,12 @@ document.getElementById("match-case").addEventListener("input", () => {
 
 document.getElementById("activity-filter").addEventListener("input", () => {
 	standardFilter.activityFilter = document.getElementById("activity-filter").value;
+	loadDirectoryCards();
 });
 
 document.getElementById("role-filter").addEventListener("input", () => {
 	standardFilter.roleFilter = document.getElementById("role-filter").value;
+	loadDirectoryCards();
 });
 
 
