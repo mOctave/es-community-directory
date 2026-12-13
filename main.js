@@ -252,30 +252,30 @@ const ICONS = {
 	"other": `<span class="fa-solid fa-link"></span>`
 };
 
-const ROLE_ID_TO_STRING = [
-	["developer", "Developer"],
-	["community-organizer", "Community Organizer"],
-	["moderator", "Moderator"],
-	["reviewer", "Reviewer"],
-	["core-member", "Core Member"],
-	["privateer-potato", "Privateer (Potato)"],
-	["privateer", "Privateer"],
-	["merchant", "Merchant"],
-	["maintainer", "Maintainer"],
-	["oathkeeper", "Oathkeeper"],
-	["code-patrol", "Code Patrol"],
-	["art-patrol", "Art Patrol"],
-	["writing-patrol", "Writing Patrol"],
-	["theme-patrol", "Theme Patrol"],
-	["balance-patrol", "Balance Patrol"],
-	["mission-patrol", "Mission Patrol"],
-	["discord-admin", "Discord Admin"],
-	["github-admin", "GitHub Admin"],
-	["wiki-admin", "Wiki Admin"],
-	["android-lead", "Android Lead"],
-	["former-member", "Former Member"],
-	["original-developer", "Original Developer"]
-];
+const ROLE_IDS = {
+	"developer": "Developer",
+	"community-organizer": "Community Organizer",
+	"moderator": "Moderator",
+	"reviewer": "Reviewer",
+	"core-member": "Core Member",
+	"privateer-potato": "Privateer (Potato)",
+	"privateer": "Privateer",
+	"merchant": "Merchant",
+	"maintainer": "Maintainer",
+	"oathkeeper": "Oathkeeper",
+	"code-patrol": "Code Patrol",
+	"art-patrol": "Art Patrol",
+	"writing-patrol": "Writing Patrol",
+	"theme-patrol": "Theme Patrol",
+	"balance-patrol": "Balance Patrol",
+	"mission-patrol": "Mission Patrol",
+	"discord-admin": "Discord Admin",
+	"github-admin": "GitHub Admin",
+	"wiki-admin": "Wiki Admin",
+	"android-lead": "Android Lead",
+	"former-member": "Former Member",
+	"original-developer": "Original Developer"
+};
 
 // MARK: Global Variables
 const COUNTRY_FINDER = new Intl.DisplayNames(["en"], { type: "region", style: "short" });
@@ -531,7 +531,7 @@ function generateRoles(roles) {
 // MARK: Search
 // Helper function
 function hasRole(entry, role) {
-	if (Object.hasOwn(ROLE_ID_TO_STRING, role)) return entry.roles.includes(ROLE_ID_TO_STRING[role]);
+	if (role in ROLE_IDS) return entry.roles.includes(ROLE_IDS[role]);
 	return -1;
 }
 
