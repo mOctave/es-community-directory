@@ -572,6 +572,7 @@ function matchesRoleFilter(entry, filter) {
 				return true;
 		}
 	}
+	return true;
 }
 
 // Main search function
