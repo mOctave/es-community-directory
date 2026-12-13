@@ -535,6 +535,30 @@ function hasRole(entry, role) {
 	return -1;
 }
 
+// Activity filter checking
+function matchesActivityFilter(entry, filter) {
+	switch (filter.activityFilter) {
+		case "any":
+			return true;
+		case "active":
+			if (entry.status !== 0) return false;
+			break;
+		case "inactive":
+			if (entry.status !== 1) return false;
+			break;
+		case "on-hiatus":
+			if (entry.status !== 2) return false;
+			break;
+		case "old-member":
+			if (entry.status !== 3) return false;
+			break;
+		default:
+			console.warn("Invalid activity filter!");
+			return true;
+	}
+	return true;
+}
+
 // Main search function
 function matches(entry, filter) {
 	if (!filter)
@@ -552,25 +576,7 @@ function matches(entry, filter) {
 		}
 	}
 
-	switch (filter.activityFilter) {
-		case "any":
-			break;
-		case "active":
-			if (entry.status !== 0) return false;
-			break;
-		case "inactive":
-			if (entry.status !== 1) return false;
-			break;
-		case "on-hiatus":
-			if (entry.status !== 2) return false;
-			break;
-		case "old-member":
-			if (entry.status !== 3) return false;
-			break;
-		default:
-			console.warn("Invalid activity filter!");
-			break;
-	}
+	if (!matchesActivityFilter(entry, filter)) return false;
 
 	if (filter.searchKey) {
 		let searchMatch = false;
