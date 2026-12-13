@@ -567,6 +567,8 @@ function matchesRoleFilter(entry, filter) {
 				return true;
 			case false:
 				return false;
+			case true:
+				return true;
 			default:
 				console.warn("hasRole() returned unexpected value!");
 				return true;
