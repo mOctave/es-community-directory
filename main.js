@@ -559,22 +559,27 @@ function matchesActivityFilter(entry, filter) {
 	return true;
 }
 
+function matchesRoleFilter(entry, filter) {
+	if (filter.roleFilter !== "any") {
+		switch (hasRole(entry, filter.roleFilter)) {
+			case -1:
+				console.warn("Invalid role filter!");
+				return true;
+			case false:
+				return false;
+			default:
+				console.warn("hasRole() returned unexpected value!");
+				return true;
+		}
+	}
+}
+
 // Main search function
 function matches(entry, filter) {
 	if (!filter)
 		return true;
 
-	if (filter.roleFilter !== "any") {
-		switch (hasRole(entry, filter.roleFilter)) {
-			case -1:
-				console.warn("Invalid role filter!");
-				break;
-			case false:
-				return false;
-			default:
-				break;
-		}
-	}
+	if (!matchesRoleFilter(entry, filter)) return false;
 
 	if (!matchesActivityFilter(entry, filter)) return false;
 
