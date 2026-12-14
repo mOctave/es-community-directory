@@ -532,7 +532,7 @@ function generateRoles(roles) {
 // Helper function
 function hasRole(entry, role) {
 	if (role in ROLE_IDS) return entry.roles.includes(ROLE_IDS[role]);
-	console.warn("Invalid role " + role)
+	console.warn("Invalid role " + role);
 	return true;
 }
 
