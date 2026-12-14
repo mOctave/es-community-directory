@@ -561,7 +561,7 @@ function matchesActivityFilter(entry, filter) {
 }
 
 function matchesRoleFilter(entry, filter) {
-	if (filter.roleFilter !== "any") return hasRole(entry, filter.roleFilter));
+	if (filter.roleFilter !== "any") return hasRole(entry, filter.roleFilter);
 	return true;
 }
 
