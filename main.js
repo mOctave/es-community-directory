@@ -532,7 +532,7 @@ function generateRoles(roles) {
 // Helper function
 function hasRole(entry, role) {
 	if (role in ROLE_IDS) return entry.roles.includes(ROLE_IDS[role]);
-	console.warn("Invalid role filter!");
+	console.warn("Invalid role " + role)
 	return true;
 }
 
@@ -554,7 +554,7 @@ function matchesActivityFilter(entry, filter) {
 			if (entry.status !== 3) return false;
 			break;
 		default:
-			console.warn("Invalid activity filter!");
+			console.warn("Invalid activity filter " + filter.activityFilter);
 			return true;
 	}
 	return true;
