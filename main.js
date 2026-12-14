@@ -532,7 +532,8 @@ function generateRoles(roles) {
 // Helper function
 function hasRole(entry, role) {
 	if (role in ROLE_IDS) return entry.roles.includes(ROLE_IDS[role]);
-	return -1;
+	console.warn("Invalid role filter!");
+	return true;
 }
 
 // Activity filter checking
@@ -560,20 +561,7 @@ function matchesActivityFilter(entry, filter) {
 }
 
 function matchesRoleFilter(entry, filter) {
-	if (filter.roleFilter !== "any") {
-		switch (hasRole(entry, filter.roleFilter)) {
-			case -1:
-				console.warn("Invalid role filter!");
-				return true;
-			case false:
-				return false;
-			case true:
-				return true;
-			default:
-				console.warn("hasRole() returned unexpected value!");
-				return true;
-		}
-	}
+	if (filter.roleFilter !== "any") return hasRole(entry, filter.roleFilter));
 	return true;
 }
 
