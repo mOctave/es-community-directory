@@ -776,7 +776,7 @@ export const DIRECTORY = {
 		country: "",
 		github: "https://github.com/ThrawnCA",
 		roles: ["Wiki Admin", "Merchant"],
-		description: `One of the Fandom wiki administrators who has also expressed several opinions on the Avgi.`,
+		description: `One of the Fandom wiki administrators who has also expressed several opinions on the Avgi. A prolific typo fixer.`,
 		quote: `"Fix typos in mission dialogue."`,
 	},
 	// tibetiroka
