@@ -767,6 +767,18 @@ export const DIRECTORY = {
 			},
 		]
 	},
+	// ThrawnCA
+	thrawnca: {
+		name: "ThrawnCA",
+		avatar: "./img/avatars/thrawnca.png",
+		status: 0,
+		pronouns: "they/them",
+		country: "",
+		github: "https://github.com/ThrawnCA",
+		roles: ["Wiki Admin", "Merchant"],
+		description: `One of the Fandom wiki administrators who has also expressed several opinions on the Avgi.`,
+		quote: `"Fix typos in mission dialogue."`,
+	},
 	// tibetiroka
 	tibetiroka: {
 		name: "tibetiroka",
