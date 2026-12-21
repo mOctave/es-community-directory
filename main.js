@@ -33,7 +33,7 @@ const TEMPLATE = `
 		$PROJECTS$
 	</div>
 	<div class="centre-panel">
-		<h2 class="name-label">$NAME$<div class="badge-container">$BADGES$</div></h2>
+		<h3 class="name-label">$NAME$<div class="badge-container">$BADGES$</div></h2>
 		<div class="aka-labels">$AKA-LABELS$</div>
 		<div class="roles">$ROLES$</div>
 		<hr/>
@@ -56,7 +56,7 @@ const NO_PROJECT_TEMPLATE = `
 		<div>$GITHUB$</div>
 	</div>
 	<div class="centre-panel">
-		<h2 class="name-label">$NAME$<div class="badge-container">$BADGES$</div></h2>
+		<h3 class="name-label">$NAME$<div class="badge-container">$BADGES$</div></h2>
 		<div class="aka-labels">$AKA-LABELS$</div>
 		<div class="roles">$ROLES$</div>
 		<hr/>
@@ -292,6 +292,7 @@ let standardFilter = {
 
 // MARK: Event Listeners
 window.addEventListener("load", () => {
+	formatLead();
 	console.log("Page is loaded. Attempting to load directory cards.");
 	document.getElementById("search-field").value = "";
 	document.getElementById("search-mode").value = "standard";
@@ -333,6 +334,32 @@ document.getElementById("role-filter").addEventListener("input", () => {
 	loadDirectoryCards();
 });
 
+
+// MARK: Format Lead Section
+function formatLead() {
+	for (let elem of document.getElementsByClassName("preformat")) {
+		for (let child of elem.getElementsByTagName("*")) {
+			formatElement(child);
+		}
+	}
+	for (let elem of document.getElementsByTagName("h2")) {
+		elem.innerHTML = `<a href="#${elem.getAttribute("href")}"><span class="header-ornament">&gt; </span> ${elem.innerHTML}</a>`;
+	}
+}
+
+function formatElement(elem) {
+	if (elem.classList.contains("cardlink")) {
+		const target = elem.getAttribute("person");
+		let endnote = elem.getAttribute("endnote");
+		if (endnote) {
+			endnote = "&nbsp; (" + endnote + ")";
+		} else {
+			endnote = "";
+		}
+		elem.href = "#" + target;
+		elem.innerHTML = `<img src=${DIRECTORY[target].avatar}/> ${DIRECTORY[target].name}${endnote}`;
+	}
+}
 
 
 // MARK: Load Cards
