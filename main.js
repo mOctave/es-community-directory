@@ -143,7 +143,7 @@ const ROLE_INFO = {
 	},
 	"Wiki Admin": {
 		class: "admin-role",
-		tooltip: "This person is in charge of the Fandom bureaucracy."
+		tooltip: "This person is one of the users in charge of the Fandom bureaucracy."
 	},
 	"Android Lead": {
 		class: "other-role",
