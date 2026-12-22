@@ -772,7 +772,7 @@ export const DIRECTORY = {
 		name: "ThrawnCA",
 		avatar: "./img/avatars/thrawnca.png",
 		status: 0,
-		pronouns: "they/them",
+		pronouns: "he/him",
 		country: "",
 		github: "https://github.com/ThrawnCA",
 		roles: ["Wiki Admin", "Merchant"],
