@@ -357,7 +357,7 @@ function formatElement(elem) {
 			endnote = "";
 		}
 		elem.href = "#" + target;
-		elem.innerHTML = `<img src=${DIRECTORY[target].avatar}/> ${DIRECTORY[target].name}${endnote}`;
+		elem.innerHTML = `<img src="${DIRECTORY[target].avatar}"/> ${DIRECTORY[target].name}${endnote}`;
 	}
 }
 
