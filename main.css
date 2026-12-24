@@ -85,6 +85,7 @@ h2 {
 	bottom: 0;
 	background-color: #111;
 	margin: 0;
+	margin-top: 25px;
 	padding: 5px;
 	border-top: 2px solid #444;
 	border-bottom: 2px solid #444;
@@ -159,6 +160,12 @@ MARK: Cards
 	border-radius: 20px;
 	overflow: hidden;
 	height: 182px;
+}
+
+.card-anchor {
+	margin-top: -60px;
+	margin-bottom: 60px;
+	height: 0px;
 }
 
 .card:hover {

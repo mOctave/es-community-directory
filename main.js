@@ -20,7 +20,8 @@ import { DIRECTORY, NULL_CARD } from "./directory.js";
 
 // MARK: Templates
 const TEMPLATE = `
-<div id="$ID$" class="card">
+<div class="card">
+	<div id="$ID$" class="card-anchor"></div>
 	<div class="left-panel">
 		<img src="$AVATAR$" alt="$NAME$'s Profile Picture" class="avatar"/>
 		<div class="$STATUS-CLASS$">$STATUS-DESC$</div>
@@ -47,7 +48,8 @@ const TEMPLATE = `
 `;
 
 const NO_PROJECT_TEMPLATE = `
-<div id="$ID$" class="card">
+<div class="card">
+	<div id="$ID$" class="card-anchor"></div>
 	<div class="left-panel">
 		<img src="$AVATAR$" alt="$NAME$'s Profile Picture" class="avatar"/>
 		<div class="$STATUS-CLASS$">$STATUS-DESC$</div>
