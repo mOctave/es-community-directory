@@ -368,7 +368,12 @@ MARK: Search and Filtering
 }
 
 #advanced-search-options {
-	margin: 30px;
+	margin: 25px;
+}
+
+.search-option {
+	margin: 5px;
+	display: inline-block;
 }
 
 .searchcheckbox {
