@@ -330,7 +330,9 @@ MARK: Search and Filtering
 #searchbar {
 	margin: 10px;
 	width: calc(100% - 20px);
+	display: flex;
 	border-radius: 10px;
+	gap: 5px;
 }
 
 #searchbar * {
@@ -344,14 +346,16 @@ MARK: Search and Filtering
 #search-field {
 	background-color: #777;
 	border: none;
-	width: calc(100% - 74px);
+	flex-grow: 1;
 }
 
 #search-button {
+	color: black;
 	background-color: #48f;
 	border: none;
 	box-sizing: content-box;
-	width: 50px;
+	flex-basis: 50px;
+	flex-grow: 0.05;
 	cursor: pointer;
 }
 
