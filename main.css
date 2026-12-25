@@ -39,6 +39,19 @@ h1 {
 
 h2 {
 	color: #fff;
+	top: 0;
+	position: sticky;
+	background-color: #111;
+	margin: 0;
+	padding: 5px;
+	border-top: 2px solid #444;
+	border-bottom: 2px solid #444;
+}
+
+.anchorspan {
+	display: block;
+	margin-top: 25px;
+	height: 0;
 }
 
 h3 {
@@ -77,18 +90,6 @@ a:hover {
 .indent {
 	margin-left: 8px;
 	margin-right: 8px;
-}
-
-h2 {
-	top: 0;
-	position: sticky;
-	bottom: 0;
-	background-color: #111;
-	margin: 0;
-	margin-top: 25px;
-	padding: 5px;
-	border-top: 2px solid #444;
-	border-bottom: 2px solid #444;
 }
 
 h2 a {
@@ -134,6 +135,11 @@ h2 a {
 	height: 20px;
 	vertical-align: middle;
 	border-radius: 5px;
+}
+
+.jump {
+	text-align: center;
+	font-size: small;
 }
 
 /*
