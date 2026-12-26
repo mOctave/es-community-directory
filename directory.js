@@ -767,6 +767,18 @@ export const DIRECTORY = {
 			},
 		]
 	},
+	// ThrawnCA
+	thrawnca: {
+		name: "ThrawnCA",
+		avatar: "./img/avatars/thrawnca.png",
+		status: 0,
+		pronouns: "he/him",
+		country: "",
+		github: "https://github.com/ThrawnCA",
+		roles: ["Merchant", "Wiki Admin"],
+		description: `A Fandom wiki administrator and long-time typo catcher with thoughts about the Tangled Shroud.`,
+		quote: `"Fix typos in mission dialogue."`,
+	},
 	// tibetiroka
 	tibetiroka: {
 		name: "tibetiroka",
